@@ -1,45 +1,72 @@
----
-layout: default
----
-<!-- This loops through the paginated posts -->
-<div class="posts">
-  {% for post in paginator.posts %}
-    <article class="post">    
-      
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
-      
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
-
-<!-- Pagination links -->
-{% if paginator.total_pages > 1 %}
-<div class="pagination">
-  {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; prev</a>
-  {% else %}
-    <span>&laquo; prev</span>
-  {% endif %}
-
-  {% for page in (1..paginator.total_pages) %}
-    {% if page == paginator.page %}
-      <em>{{ page }}</em>
-    {% elsif page == 1 %}
-      <a href="{{ '/index.html' | prepend: site.baseurl | replace: '//', '/' }}">{{ page }}</a>
-    {% else %}
-      <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
-    {% endif %}
-  {% endfor %}
-
-  {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">next &raquo;</a>
-  {% else %}
-    <span>next &raquo;</span>
-  {% endif %}
-</div>
-{% endif %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wall72 Games</title>
+<meta name="description" content="PalmOS 스타일 웹 게임 시리즈">
+<link rel="icon" type="image/png" href="/summing-web/apple-touch-icon.png?v=summing3">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+         background:linear-gradient(180deg,#e3f2fd,#f5fbff); color:#263238; min-height:100dvh; }
+  header { text-align:center; padding:28px 16px 8px; }
+  h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
+  h1 .a{color:#c2185b} h1 .b{color:#e65100} h1 .c{color:#1e88e5} h1 .d{color:#00897b}
+  p.sub { margin:6px 0 0; color:#607d8b; font-size:14px; }
+  main { max-width:720px; margin:0 auto; padding:18px 14px 36px;
+         display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  a.card { display:block; background:#fff; border:2px solid #bbdefb; border-radius:18px;
+           padding:16px 12px 13px; text-align:center; text-decoration:none; color:inherit;
+           box-shadow:0 2px 8px rgba(30,136,229,.08); transition:transform .12s,border-color .12s; }
+  a.card:hover, a.card:active { transform:translateY(-2px); border-color:#1e88e5; }
+  a.card img { width:84px; height:84px; border-radius:18px; }
+  .name { font-weight:700; font-size:16px; margin-top:9px; }
+  .top { font-size:12.5px; color:#78909c; margin-top:4px; min-height:16px; }
+  .top b { color:#37474f; }
+  footer { text-align:center; color:#90a4ae; font-size:12px; padding:0 16px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="a">wall72</span> <span class="c">Games</span></h1>
+  <p class="sub">PalmOS 스타일 웹 게임 시리즈 · 보통 모드 1위 기록</p>
+</header>
+<main id="grid"></main>
+<footer>기록은 각 게임 리더보드에서 실시간으로 불러와요.</footer>
+<script>
+const GAMES = [
+  { id:'summing',    name:'Summing',    fmt:e=>`${e.score.toLocaleString()}점 · ${e.moves}수`,
+    api:'https://script.google.com/macros/s/AKfycbyv_oLEVLjDudaS6YVcmXQHyHdiXcP5soF9MPNqZHKbw1bcAmIwbBuwxg88e9i9qAfN/exec' },
+  { id:'fruitsnine', name:'FruitsNINE', fmt:e=>`${e.moves}수`,
+    api:'https://script.google.com/macros/s/AKfycbw2nwaihFCmsPeI9Nka0-v6YS9mJeGNtQ3INWCxVGL_MrvnSdeM8O858l-Np3J2D3wK/exec' },
+  { id:'samegame',   name:'SameGame',   fmt:e=>`${e.score.toLocaleString()}점`,
+    api:'https://script.google.com/macros/s/AKfycbww1hKk3hlj2Lyi9GeV7RoGyh5gthRvU1-ZJK7QtLEJgq9jjzdW7uEngmfhxYiCZFV-FA/exec' },
+  { id:'lightsout',  name:'Lights Out', fmt:e=>`${e.moves}수 · ${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbzf2DkO_PLWXMfQIZtN4O9jjaS07sa4oX6H3R6u52N03UO0rAbB538U-0sADIYtKWu-Ew/exec' },
+  { id:'rushhour',   name:'Rush Hour',  fmt:e=>`${e.moves}수 · ${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbzg-JowHP6VjShZi6F4BFyEVRQdGZxCoIHyQyJkG-OOsrmEpT3hzUNB7zCRJz1l_zy87w/exec' },
+  { id:'sokoban',    name:'Sokoban',    fmt:e=>`${e.moves}수 · ${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbzXy73l5g22jWmkKfPLM6MOtg-KflZt5I8HveaFyar9DgZLkp7hHI5BsiUWx6RXAycwwg/exec' },
+  { id:'bejeweled',  name:'Bejeweled',  fmt:e=>`${e.score.toLocaleString()}점`,
+    api:'https://script.google.com/macros/s/AKfycbxMWoGLLxbQ-ibS19R_mJPH_x5_BBfZtF1nuSnh6CC0ThuhXJx2ZvlMnZHR3b0NUTW2/exec' },
+  { id:'vexed',      name:'Vexed',      fmt:e=>`${e.moves}수 · ${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbzSQrFxTuYkSgKFxtWVq-UAIR4RpJAi8_T3Xh9f8NB4rThl5lTL-93a9pvUfO_6I9L2/exec' },
+];
+const grid = document.getElementById('grid');
+for (const g of GAMES) {
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = `/${g.id}-web/`;
+  a.innerHTML = `<img src="/${g.id}-web/apple-touch-icon.png?v=${g.id}3" alt="">
+    <div class="name">${g.name}</div><div class="top">불러오는 중…</div>`;
+  grid.appendChild(a);
+  fetch(`${g.api}?action=list`).then(r => r.json()).then(d => {
+    const entries = (d.entries || []).filter(e => !e.mode || e.mode === 'normal');
+    const top = entries[0];
+    a.querySelector('.top').innerHTML = top
+      ? `🏆 <b>${top.name}</b> ${g.fmt(top)}` : '아직 기록 없음';
+  }).catch(() => { a.querySelector('.top').textContent = ''; });
+}
+</script>
+</body>
+</html>
