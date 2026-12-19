@@ -52,6 +52,8 @@ const GAMES = [
     api:'https://script.google.com/macros/s/AKfycbxMWoGLLxbQ-ibS19R_mJPH_x5_BBfZtF1nuSnh6CC0ThuhXJx2ZvlMnZHR3b0NUTW2/exec' },
   { id:'vexed',      name:'Vexed',      fmt:e=>`${e.moves}수 · ${e.seconds}초`,
     api:'https://script.google.com/macros/s/AKfycbzSQrFxTuYkSgKFxtWVq-UAIR4RpJAi8_T3Xh9f8NB4rThl5lTL-93a9pvUfO_6I9L2/exec' },
+  { id:'minehunt',   name:'MineHunt',   fmt:e=>`${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbze9KFkv2j-27CdY1keXnOp65jVQCHtNRJX8H5xznqUQM9yILoS2x7AWEPrjomWXTCE/exec' },
 ];
 const grid = document.getElementById('grid');
 for (const g of GAMES) {
