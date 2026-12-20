@@ -11,3 +11,4 @@ PalmOS 스타일 웹 게임 시리즈 허브. https://wall72.github.io/
 - [Bejeweled](https://wall72.github.io/bejeweled-web/)
 - [Vexed](https://wall72.github.io/vexed-web/)
 - [MineHunt](https://wall72.github.io/minehunt-web/)
+- [Memory](https://wall72.github.io/memory-web/)
