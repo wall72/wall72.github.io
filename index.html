@@ -56,6 +56,8 @@ const GAMES = [
     api:'https://script.google.com/macros/s/AKfycbze9KFkv2j-27CdY1keXnOp65jVQCHtNRJX8H5xznqUQM9yILoS2x7AWEPrjomWXTCE/exec' },
   { id:'memory',     name:'Memory',     fmt:e=>`${e.moves}수 · ${e.seconds}초`,
     api:'https://script.google.com/macros/s/AKfycbzNSkjgurV0QzHhGqW30P7OqTYFGsyNx7JvkzDCkdpJ7GjXaRFIllibkr5czQFPuurI/exec' },
+  { id:'plumber',    name:'Plumber',    fmt:e=>`${e.score.toLocaleString()}점 · ${e.pipes}개`,
+    api:'https://script.google.com/macros/s/AKfycbzJxjVnIPW0sVW3VoTHAspdF_CDbWvfeVbzRqzGsDjXb1QWWJ-qeT2Gi0CPnpiTcs2hjA/exec' },
 ];
 const grid = document.getElementById('grid');
 for (const g of GAMES) {
