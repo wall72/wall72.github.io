@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wall72 Games 3D</title>
+<meta name="description" content="클래식 모바일 3D 웹 게임 시리즈">
+<link rel="icon" type="image/png" href="/bloxorz-web/apple-touch-icon.png?v=bloxorz1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+         background:linear-gradient(180deg,#e3f2fd,#f5fbff); color:#263238; min-height:100dvh; }
+  header { text-align:center; padding:28px 16px 8px; }
+  h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
+  h1 .a{color:#c2185b} h1 .b{color:#e65100} h1 .c{color:#1e88e5} h1 .d{color:#00897b}
+  p.sub { margin:6px 0 0; color:#607d8b; font-size:14px; }
+  nav.tabs { display:flex; justify-content:center; gap:8px; margin-top:14px; }
+  nav.tabs a { padding:7px 22px; border:2px solid #1e88e5; border-radius:999px;
+               font-weight:700; font-size:14px; color:#1565c0; background:#fff;
+               text-decoration:none; }
+  nav.tabs a[aria-current="page"] { background:#1e88e5; color:#fff; }
+  main { max-width:720px; margin:0 auto; padding:18px 14px 36px;
+         display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  a.card { display:block; background:#fff; border:2px solid #bbdefb; border-radius:18px;
+           padding:16px 12px 13px; text-align:center; text-decoration:none; color:inherit;
+           box-shadow:0 2px 8px rgba(30,136,229,.08); transition:transform .12s,border-color .12s; }
+  a.card:hover, a.card:active { transform:translateY(-2px); border-color:#1e88e5; }
+  a.card img { width:84px; height:84px; border-radius:18px; }
+  .name { font-weight:700; font-size:16px; margin-top:9px; }
+  .top { font-size:12.5px; color:#78909c; margin-top:4px; min-height:16px; }
+  .top b { color:#37474f; }
+  footer { text-align:center; color:#90a4ae; font-size:12px; padding:0 16px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="a">wall72</span> <span class="c">Games</span> <span class="b">3D</span></h1>
+  <p class="sub">클래식 모바일 3D 게임 시리즈 · 보통 모드 1위 기록</p>
+  <nav class="tabs" aria-label="게임 시리즈">
+    <a href="/">PalmOS</a>
+    <a href="/3d/" aria-current="page">3D</a>
+  </nav>
+</header>
+<main id="grid"></main>
+<footer>기록은 각 게임 리더보드에서 실시간으로 불러와요.</footer>
+<script>
+// TODO(leaderboard): fill in the Bloxorz Apps Script web app URL after the
+// leaderboard is deployed (same URL as the bloxorz-web LEADERBOARD_API_URL
+// repository variable). While empty, the card shows no record.
+const BLOXORZ_API_URL = 'https://script.google.com/macros/s/AKfycbxBksO_H6drx0xZjnYMq0U7LNMddaDkP9mgdnAv1PcreljjwS77owMOkc6RdAS0e0FYow/exec';
+const GAMES = [
+  { id:'bloxorz', name:'Bloxorz', fmt:e=>`${e.moves}수 · ${e.seconds}초`,
+    api:BLOXORZ_API_URL },
+];
+const grid = document.getElementById('grid');
+for (const g of GAMES) {
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = `/${g.id}-web/`;
+  a.innerHTML = `<img src="/${g.id}-web/apple-touch-icon.png?v=${g.id}1" alt="">
+    <div class="name">${g.name}</div><div class="top">불러오는 중…</div>`;
+  grid.appendChild(a);
+  if (!g.api) {
+    a.querySelector('.top').textContent = '아직 기록 없음';
+    continue;
+  }
+  fetch(`${g.api}?action=list`).then(r => r.json()).then(d => {
+    const entries = (d.entries || []).filter(e => !e.mode || e.mode === 'normal');
+    const top = entries[0];
+    a.querySelector('.top').innerHTML = top
+      ? `🏆 <b>${top.name}</b> ${g.fmt(top)}` : '아직 기록 없음';
+  }).catch(() => { a.querySelector('.top').textContent = ''; });
+}
+</script>
+</body>
+</html>
