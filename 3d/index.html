@@ -53,11 +53,14 @@ const BLOXORZ_API_URL = 'https://script.google.com/macros/s/AKfycbxBksO_H6drx0xZ
 // LEADERBOARD_API_URL repository variable). While empty, the card shows no
 // record.
 const CUBERUNNER_API_URL = 'https://script.google.com/macros/s/AKfycbxWgx1f_jE0aY-BUJWzPnkn4Tc2XmAqAbMV2spS06zQ6YcEnDUun-2sL4ar5drvYJ_KpQ/exec';
+const LABYRINTH_API_URL = 'https://script.google.com/macros/s/AKfycbz0qbxeb9bM-1Cdfv_ZKL1BhpewS9WRepstepNcmS-zuOvYiqob3YXXXP_mkxjHTTtW/exec';
 const GAMES = [
   { id:'bloxorz', name:'Bloxorz', fmt:e=>`${e.moves}수 · ${e.seconds}초`,
     api:BLOXORZ_API_URL },
   { id:'cuberunner', name:'Cube Runner', fmt:e=>`${e.distance}m · ${e.seconds}초`,
     api:CUBERUNNER_API_URL },
+  { id:'labyrinth', name:'Labyrinth Marble', fmt:e=>`${(e.tenths/10).toFixed(1)}초 · 떨어짐 ${e.falls}`,
+    api:LABYRINTH_API_URL },
 ];
 const grid = document.getElementById('grid');
 for (const g of GAMES) {
