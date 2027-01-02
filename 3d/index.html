@@ -64,6 +64,8 @@ const GAMES = [
     api:LABYRINTH_API_URL },
   { id:'tower', name:'Tower Stack', fmt:e=>`${e.height}층 · ${e.seconds}초`,
     api:'https://script.google.com/macros/s/AKfycbzZg9C8kgvIoBF1MHZoXj5-N7bl6pLPZGv4f5G6a0WJ6z9yXEYy5zh9nZI9x_jUeYBtsA/exec' },
+  { id:'helix', name:'Helix Jump', fmt:e=>`${e.floors}층 · ${e.seconds}초`,
+    api:'https://script.google.com/macros/s/AKfycbxKrhEmTp3yD7jEAjf2SAnJLMWIoykjOOb_gk4e0VfgLDDpEm6w7s193i6U4Wlt7Ocw/exec' },
 ];
 const grid = document.getElementById('grid');
 for (const g of GAMES) {
